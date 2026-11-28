@@ -16,13 +16,9 @@
       "keyclu"                          # Keyboard shortcut hints
       "Netiquette"                      # Objective-See socket monitor
       "notunes"                         # Disable iTunes
-      "obsidian"                        # Second brain
       "powershell"                      # PowerShell
-      "signal"                          # Signal messenger
       "spotify"                         # Music
       { name = "tailscale-app";      greedy = true; } # Tailscale VPN GUI
-      "TaskExplorer"                    # Objective-See process explorer
-      "wavebox"                         # Webapp container
       "wifiman"                         # Ubiquiti WiFi + VPN
       { name = "wireshark-app";      greedy = true; } # Packet analysis
     ];

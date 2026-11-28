@@ -28,7 +28,11 @@
       "ghostty"                         # Terminal emulator
       "lulu"                            # Outbound firewall
       "microsoft-edge"                  # Edge for M365
+      "obsidian"                        # Second brain
       "raycast"                         # Spotlight replacement
+      "signal"                          # Signal messenger
+      "TaskExplorer"                    # Objective-See process explorer
+      "wavebox"                         # Webapp container
       "vorssaint"                       # GUI tweaks and misc tools
       "vcam"                            # Virtual camera
       "visual-studio-code"              # Editor
