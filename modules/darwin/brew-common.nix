@@ -23,7 +23,7 @@
       "1password"                       # Password manager
       "1password-cli"                   # 1Password CLI
       "bartender"                       # Menu bar organizer
-      "brave-browser"                   # Browser
+      "brave-origin"                    # Browser (replaces brave-browser)
       "claude-code"                     # Anthropic Claude CLI
       "ghostty"                         # Terminal emulator
       "lulu"                            # Outbound firewall

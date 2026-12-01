@@ -11,8 +11,11 @@ cd "${REPO_DIR}"
 
 # Don't replace Brave while it runs (resets its Local Network permission).
 "${REPO_DIR}/scripts/guard-brave.sh"
-BRAVE_APP="/Applications/Brave Browser.app"
-brave_stamp() { /usr/bin/stat -f %m "${BRAVE_APP}" 2>/dev/null || echo none; }
+# Watch both Brave flavours (Browser = old, Origin = new) for a replaced app bundle.
+brave_stamp() {
+  /usr/bin/stat -f %m "/Applications/Brave Browser.app" 2>/dev/null || echo none
+  /usr/bin/stat -f %m "/Applications/Brave Origin.app" 2>/dev/null || echo none
+}
 BRAVE_BEFORE="$(brave_stamp)"
 
 echo "==> Syncing repo..."

@@ -12,6 +12,7 @@
 
     casks = [
       { name = "amazon-workspaces";  greedy = true; } # AWS WorkSpaces client (toyotama-only)
+      "brave-browser"                   # TEMPORARY: keep until the profile is migrated to brave-origin, then delete this line
       "geany"                           # Notepad++ replacement
       "keyclu"                          # Keyboard shortcut hints
       "Netiquette"                      # Objective-See socket monitor

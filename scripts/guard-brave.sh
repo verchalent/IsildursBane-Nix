@@ -7,16 +7,22 @@ set -euo pipefail
 
 [ "$(uname -s)" = Darwin ] || exit 0
 [ -z "${SKIP_BRAVE_GUARD:-}" ] || exit 0
-/usr/bin/pgrep -x "Brave Browser" >/dev/null || exit 0
 
-echo "Brave is running. Updating can replace the app, which resets its Local Network permission."
+# Both flavours, for safety: Brave Browser (old) and Brave Origin (new).
+APPS=("Brave Browser" "Brave Origin")
+running() { local a; for a in "${APPS[@]}"; do /usr/bin/pgrep -x "$a" >/dev/null && echo "$a"; done; return 0; }
+[ -n "$(running)" ] || exit 0
+
+echo "Brave is running ($(running | paste -sd, -)). Updating can replace the app, which resets its Local Network permission."
 if [ -t 0 ]; then
   read -r -p "Quit Brave now? [y/N] " ans
   case "$ans" in
     y|Y|yes)
-      /usr/bin/osascript -e 'tell application "Brave Browser" to quit' >/dev/null 2>&1 || true
+      for a in $(running | tr ' ' '_'); do
+        /usr/bin/osascript -e "tell application \"${a//_/ }\" to quit" >/dev/null 2>&1 || true
+      done
       for _ in $(seq 1 20); do
-        /usr/bin/pgrep -x "Brave Browser" >/dev/null || { echo "Brave closed."; exit 0; }
+        [ -n "$(running)" ] || { echo "Brave closed."; exit 0; }
         sleep 0.5
       done
       echo "Brave did not quit in time; close it yourself and re-run." >&2
