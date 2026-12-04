@@ -12,6 +12,7 @@
 
     casks = [
       "insta360-link-controller"        # Insta360 webcam
+      "steam" # Steam clients
     ];
 
     brews = [
