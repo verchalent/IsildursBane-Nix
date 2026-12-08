@@ -1,1 +1,5 @@
 theme = "dracula"
+
+[keys.normal]
+"C-p" = "jump_forward"
+"C-w" = ":write"
