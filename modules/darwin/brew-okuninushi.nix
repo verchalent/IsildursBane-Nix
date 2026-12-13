@@ -10,6 +10,11 @@
       cleanup = "uninstall";
     };
 
+    # Mac App Store apps for the mini only (merged with WindowsApp from brew-common).
+    masApps = {
+      GarageBand = 682658836;
+    };
+
     casks = [
       "insta360-link-controller"        # Insta360 webcam
       "steam" # Steam clients
