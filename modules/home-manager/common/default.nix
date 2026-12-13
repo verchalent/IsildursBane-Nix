@@ -69,7 +69,7 @@
     ".config/powershell/modules_aws.txt".source   = ../pwsh/modules_aws.txt;
     ".config/powershell/modules.txt".source       = ../pwsh/modules.txt;
     ".config/starship.toml".source                = ../dotfiles/starship.toml;
-    ".config/zsh/.zsh_plugins.txt".source         = ../dotfiles/zsh_plugins.txt;
+    ".config/zsh/.zsh_plugins.txt".source         = if pkgs.stdenv.isDarwin then ../dotfiles/zsh_plugins_darwin.txt else ../dotfiles/zsh_plugins_linux.txt;
     ".inputrc".source                             = ../dotfiles/inputrc;
   };
 }

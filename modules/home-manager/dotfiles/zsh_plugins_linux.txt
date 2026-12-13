@@ -1,4 +1,5 @@
 # antidote bundle file — oh-my-zsh plugin equivalents loaded via antidote
+# (Linux list: includes dnf, systemd, podman. Darwin list: zsh_plugins_darwin.txt.)
 # instead of oh-my-zsh itself.
 
 zsh-users/zsh-autosuggestions
