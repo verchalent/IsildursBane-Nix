@@ -32,7 +32,7 @@ brews but does not install Homebrew itself.
 **4. Nix.** Installs it with the Determinate installer if `nix` is missing (flakes enabled by default).
 
 **5. age key.** Creates `~/.config/sops/age/keys.txt` if missing. This is the machine's key for
-decrypting `secrets/<host>.yaml`. It cannot be recovered: keep a copy (1Password later). It also
+decrypting `secrets/<host>.yaml`. It is a post-quantum key with age 1.4.0 or later. It cannot be recovered: keep a copy (1Password later). It also
 links `~/Library/Application Support/sops/age` to `~/.config/sops/age`, because macOS `sops` looks
 in the former, so plain `sops secrets/<host>.yaml` works (an existing path is left alone).
 

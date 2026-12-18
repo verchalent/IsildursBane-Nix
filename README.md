@@ -44,6 +44,7 @@ modules/
       fixMacOS.sh                  # Manual, not-yet-ported macOS defaults helper (run by hand)
 scripts/
   bootstrap-darwin.sh              # new Mac: preflight, Homebrew, Nix, age key, secrets gate, first switch
+  rekey-pq.sh                      # move a host's secrets to a post-quantum age key (see docs/pq-rekey.md)
   nixup.sh                         # pull, flake update, darwin-rebuild, push flake.lock (called by nixup alias)
 docs/
   bootstrap.md                     # What scripts/bootstrap-darwin.sh does, phase by phase
@@ -82,6 +83,8 @@ SSH signing keys live in 1Password. The public keys are stored as sops-encrypted
 `git.nix` references the decrypted key path via `osConfig.sops.secrets.git_signing_key.path`.
 
 Each machine has its own age key (`~/.config/sops/age/keys.txt`) and its own secrets file. See [docs/hosts.md](docs/hosts.md) for per-host setup.
+
+Keys should be post-quantum (`age1pq1...`, the default from age 1.4.0). To move an existing host off a classic key, see [docs/pq-rekey.md](docs/pq-rekey.md) and `scripts/rekey-pq.sh`.
 
 ## Adding a New macOS Host
 
