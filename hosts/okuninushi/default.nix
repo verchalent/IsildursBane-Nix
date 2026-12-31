@@ -4,6 +4,7 @@
     ../../modules/darwin/brew-common.nix
     ../../modules/darwin/brew-okuninushi.nix
     ../../modules/darwin/mounts-nas.nix
+    ../../modules/darwin/local-bot.nix
   ];
 
   networking.hostName = "okuninushi";
