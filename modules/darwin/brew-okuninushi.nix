@@ -17,6 +17,7 @@
 
     casks = [
       "insta360-link-controller"        # Insta360 webcam
+      "amazon-workspaces"
     ];
 
     brews = [
